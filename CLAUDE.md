@@ -14,23 +14,23 @@ This is a Vaadin application built with:
 
 ### Running the Application
 ```bash
-./mvnw                           # Start in development mode (default goal: spring-boot:run)
-./mvnw spring-boot:run           # Explicit development mode
+mvn                           # Start in development mode (default goal: spring-boot:run)
+mvn spring-boot:run           # Explicit development mode
 ```
 
 The application will be available at http://localhost:8080
 
 ### Building for Production
 ```bash
-./mvnw -Pproduction package      # Build production JAR
+mvn -Pproduction package      # Build production JAR
 docker build -t my-application:latest .  # Build Docker image
 ```
 
 ### Testing
 ```bash
-./mvnw test                      # Run all tests
-./mvnw test -Dtest=TaskServiceTest  # Run a single test class
-./mvnw test -Dtest=TaskServiceTest#tasks_are_stored_in_the_database_with_the_current_timestamp  # Run a single test method
+mvn test                      # Run all tests
+mvn test -Dtest=TaskServiceTest  # Run a single test class
+mvn test -Dtest=TaskServiceTest#tasks_are_stored_in_the_database_with_the_current_timestamp  # Run a single test method
 ```
 
 ## Architecture

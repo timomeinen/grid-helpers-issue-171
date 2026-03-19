@@ -3,8 +3,10 @@ package com.example.examplefeature.ui;
 import com.example.base.ui.ViewToolbar;
 import com.example.examplefeature.Task;
 import com.example.examplefeature.TaskService;
+import com.flowingcode.vaadin.addons.gridhelpers.GridHelper;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
@@ -66,12 +68,21 @@ class TaskListView extends VerticalLayout {
         taskGrid.setSizeFull();
         taskGrid.addThemeVariants(GridVariant.LUMO_NO_BORDER);
 
+        var denseCheckbox = new Checkbox("Dense");
+        denseCheckbox.addValueChangeListener(event -> {
+            if (event.getValue()) {
+                taskGrid.addThemeName(GridHelper.DENSE_THEME);
+            } else {
+                taskGrid.removeThemeName(GridHelper.DENSE_THEME);
+            }
+        });
+
         setSizeFull();
         setPadding(false);
         setSpacing(false);
         getStyle().setOverflow(Style.Overflow.HIDDEN);
 
-        add(new ViewToolbar("Task List", ViewToolbar.group(description, dueDate, createBtn)));
+        add(new ViewToolbar("Task List", ViewToolbar.group(description, dueDate, createBtn), denseCheckbox));
         add(taskGrid);
     }
 
